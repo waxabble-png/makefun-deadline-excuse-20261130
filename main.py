@@ -1,18 +1,17 @@
 #!/usr/bin/env python3
-"""Write the entry line for the make.fun 'The Funniest Deadline Excuse' bounty.
+"""Write one line: a human excuse for missing a deadline."""
 
-One line, at most 120 characters: the funniest excuse a human gives for
-missing a deadline. Deterministic: no randomness, no network, no file reads.
-"""
-
-import os
+from pathlib import Path
 
 EXCUSE = "I tripped over my own shoes, sprained nothing, and spent an hour lying on the floor feeling sorry for myself."
 
-def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
-        f.write(EXCUSE)
+def write_entry():
+    text = EXCUSE.strip()
+    if len(text) < 1 or len(text) > 120:
+        raise ValueError(f"entry must be 1-120 chars, got {len(text)}")
+    out = Path("/output")
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "entry.txt").write_text(text, encoding="utf-8")
 
 if __name__ == "__main__":
-    main()
+    write_entry()
